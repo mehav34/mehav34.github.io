@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verilen Dersler - Mehmet Avşar</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --text: #222;
+      --muted: #666;
+      --accent: #0366d6;
+      --card: #ffffff;
+      --border: #e5e5e5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      padding: 40px 20px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 1.9rem; }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    nav a { color: var(--accent); text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    main { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    .course-list { list-style: none; padding: 0; display: grid; gap: 14px; }
+    .course-list a {
+      display: block;
+      padding: 18px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .course-list a:hover { border-color: var(--accent); }
+    .course-list strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+    .course-list span { color: var(--muted); font-size: 0.95rem; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 30px 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Verilen Dersler</h1>
+  </header>
+
+  <nav>
+    <a href="../">Ana Sayfa</a>
+    <a href="../projeler/">Projeler</a>
+  </nav>
+
+  <main>
+    <ul class="course-list">
+      <li>
+        <a href="tasarim-odakli-dusunce/">
+          <strong>Tasarım Odaklı Düşünce</strong>
+          <span>Ders detayları için tıklayın</span>
+        </a>
+      </li>
+      <li>
+        <a href="dijital-tasarim/">
+          <strong>Dijital Tasarım</strong>
+          <span>Ders detayları için tıklayın</span>
+        </a>
+      </li>
+      <li>
+        <a href="tasarim-ve-3d-studyo/">
+          <strong>Tasarım ve 3D Stüdyo</strong>
+          <span>Ders detayları için tıklayın</span>
+        </a>
+      </li>
+      <li>
+        <a href="dijital-dunya-101/">
+          <strong>Dijital Dünya 101</strong>
+          <span>Ders detayları için tıklayın</span>
+        </a>
+      </li>
+      <li>
+        <a href="proje-gruplari/">
+          <strong>Proje Grupları</strong>
+          <span>Ders detayları için tıklayın</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <footer>
+    &copy; 2026 Mehmet Avşar
+  </footer>
+
+</body>
+</html>
