@@ -150,6 +150,9 @@
       box-shadow: 0 10px 22px rgba(0,0,0,0.3);
     }
 
+    /* İş Akışı Takip sayfası (aynı sayfa içinde açılır) */
+    #trackerFrame { height: calc(100vh - 110px); min-height: 480px; }
+
     footer {
       color: #777;
       font-size: 0.9rem;
@@ -158,7 +161,7 @@
 </head>
 <body>
 
-  <nav class="navbar navbar-expand-md site-nav">
+  <nav id="siteNav" class="navbar navbar-expand-md site-nav">
     <div class="container">
       <a class="navbar-brand fw-bold" href="./">BİLİŞİM ÖĞRETMENİ</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç">
@@ -169,12 +172,13 @@
           <a class="nav-link" href="./">Ana Sayfa</a>
           <a class="nav-link" href="verilen-dersler/">Verilen Dersler</a>
           <a class="nav-link" href="projeler/">Projeler</a>
-          <a class="nav-link tracker-nav" href="is-akisi-takip/">İş Akışı Takip</a>
+          <a class="nav-link tracker-nav" href="#is-akisi-takip">İş Akışı Takip</a>
         </div>
       </div>
     </div>
   </nav>
 
+  <div id="siteView">
   <header class="hero">
     <h1>🎨 Mehmet Avşar</h1>
     <p>Küçükçekmece Belediyesi Çocuk Üniversitesi Tasarım Öğretmeni</p>
@@ -215,7 +219,7 @@
           <strong>📋 Günlük, haftalık ve aylık işlerinizi takip edin</strong>
           <span>Son tarihler, gecikenler ve tamamlanan işler tek ekranda.</span>
         </div>
-        <a class="tracker-btn text-center" href="is-akisi-takip/">İş Akışı Takip 🚀</a>
+        <a class="tracker-btn text-center" href="#is-akisi-takip">İş Akışı Takip 🚀</a>
       </div>
     </section>
 
@@ -224,7 +228,640 @@
   <footer class="text-center py-4">
     &copy; 2026 Mehmet Avşar
   </footer>
+  </div>
+
+  <!-- İş Akışı Takip sayfası: aynı sayfa içinde, "İş Akışı Takip" butonuyla açılır -->
+  <section id="trackerView" class="d-none">
+    <iframe id="trackerFrame" srcdoc="<!DOCTYPE html>
+<html lang=&quot;tr&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+<title>Kişisel İş Akışı Takip Sayfası</title>
+<link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;>
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--text:#1f2937;--muted:#6b7280;--green:#15803d;--amber:#b45309;--red:#b91c1c;--blue:#2563eb;--border:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{background:#1e293b;color:#fff;padding:18px 20px;text-align:center;position:relative;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.home-btn{position:absolute;left:22px;top:50%;transform:translateY(-50%);width:26px;height:26px;padding:0;border:0;background:transparent;cursor:pointer}
+.home-btn::before,.home-btn::after{content:&quot;&quot;;position:absolute;left:3px;top:50%;width:17px;height:3px;margin-top:-1.5px;border-radius:2px;background:#fff;transform-origin:left center}
+.home-btn::before{transform:rotate(-45deg)}
+.home-btn::after{transform:rotate(45deg)}
+.home-btn:hover{opacity:.8}
+header h1{margin:0;font-size:23px}
+header p{margin:4px 0 0;font-size:13px;opacity:.8}
+main{max-width:980px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab{padding:8px 14px;border:1px solid var(--border);background:#fff;border-radius:8px;cursor:pointer;font-size:14px}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.period{font-size:14px;color:var(--muted);margin-bottom:10px}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.orange{background:#ea580c;color:#fff;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}
+header .period{color:#e2e8f0;font-size:15px;font-weight:600;margin:6px 0 0}
+.infobar{background:var(--bg);padding:0 20px;display:flex;flex-direction:column;align-items:center}
+.infobar #infoBtn{background:#1e293b;color:#fff;border:none;padding:0 22px 4px;cursor:pointer;font-size:16px;line-height:1.3;display:inline-block;border-radius:0 0 18px 18px}
+.infobar .infoPanel{display:none;background:#2563eb;color:#fff;margin:0 auto;max-width:560px;border-radius:0 0 12px 12px;padding:14px 20px;text-align:center;font-size:14px;line-height:1.6}
+/* Açılınca ok ve çentik mavi alanın altına iner, mavi alan çentiğin altından çıkar */
+.infobar.open .infoPanel{display:block;order:1;width:100%}
+.infobar.open #infoBtn{order:2}
+.infobar .infoPanel p{margin:0}
+.infobar .hl{color:#fecaca;font-style:italic;font-weight:700}
+.statsWrap{display:flex;flex-direction:column;width:100%;margin-bottom:12px}
+.stats{display:none;margin:0}
+/* Açılınca özet kutuları butonun üstüne gelir, buton alta iner (bilgilendirme ile aynı davranış) */
+.statsWrap.open .stats{display:flex;order:1;padding-top:10px}
+.statsWrap.open #statsBtn{order:2}
+.statsToggle{width:100%;background:#1e293b;color:#fff;border:none;border-radius:0 0 12px 12px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:700;letter-spacing:.3px;text-align:center}
+.stat{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 14px;min-width:110px;flex:1}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.late b{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.card.late{background:#fef2f2;border-color:#fca5a5}
+.name{font-weight:600}
+.meta{font-size:12px;color:var(--muted);margin-top:2px}
+.late-text{font-size:12px;color:var(--red);font-weight:600;margin-top:2px}
+.warn-text{font-size:12px;color:var(--amber);font-weight:600;margin-top:2px}
+.dates{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.fld{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.pair{display:flex;gap:6px}
+input,select,button{font:inherit}
+input[type=date],input[type=time],input[type=datetime-local],input[type=number],input[type=text],select{padding:6px 8px;border:1px solid var(--border);border-radius:6px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.badge{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-done{background:#dcfce7;color:var(--green)}
+.b-donelate{background:#fef3c7;color:#92400e}
+.b-prog{background:#fef3c7;color:var(--amber)}
+.b-todo{background:#e5e7eb;color:var(--muted)}
+.b-late{background:var(--red);color:#fff}
+.p-yuksek{background:#fee2e2;color:var(--red);border:1px solid #fca5a5}
+.p-orta{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.p-dusuk{background:#e0f2fe;color:#075985;border:1px solid #7dd3fc}
+button.ghost{background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:8px 14px;cursor:pointer}
+button.danger{color:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:30px}
+dialog{border:none;border-radius:12px;padding:20px;width:min(440px,92vw)}
+dialog label{display:block;margin-bottom:10px;font-size:14px}
+dialog input,dialog select{width:100%;margin-top:4px}
+footer{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.5}
+@media(max-width:600px){.card{grid-template-columns:1fr}.actions{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <button class=&quot;home-btn&quot; id=&quot;homeBtn&quot; type=&quot;button&quot; aria-label=&quot;Ana sayfa&quot;></button>
+  <h1>Kişisel İş Akışı Takip Sayfası</h1>
+  <div class=&quot;period&quot; id=&quot;period&quot;></div>
+</header>
+<div class=&quot;infobar&quot; id=&quot;infobar&quot;>
+  <button id=&quot;infoBtn&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Bilgilendirme&quot;>▾</button>
+  <div class=&quot;infoPanel&quot; id=&quot;infoPanel&quot;>
+    <p>Her iş için son tarih belirleyin. Başlangıç ve bitiş tarih-saatini girin. Son tarih geçerse iş <span class=&quot;hl&quot;>&quot;Gecikmede&quot;</span> olur, son tarihten sonra biten iş <span class=&quot;hl&quot;>&quot;Geç yapıldı&quot;</span> görünür.</p>
+  </div>
+</div>
+
+<main>
+  <div class=&quot;bar&quot;>
+    <div class=&quot;tabs&quot;>
+      <button class=&quot;orange&quot; id=&quot;addBtn&quot;>+ Yeni iş</button>
+      <button class=&quot;tab active&quot; data-tab=&quot;daily&quot;>Günlük</button>
+      <button class=&quot;tab&quot; data-tab=&quot;weekly&quot;>Haftalık</button>
+      <button class=&quot;tab&quot; data-tab=&quot;monthly&quot;>Aylık</button>
+    </div>
+    <div class=&quot;toolbar&quot;>
+      <button class=&quot;ghost&quot; id=&quot;exportBtn&quot;>Yedek indir</button>
+      <button class=&quot;ghost&quot; id=&quot;importBtn&quot;>Yedek yükle</button>
+      <input type=&quot;file&quot; id=&quot;importFile&quot; accept=&quot;application/json&quot; hidden>
+    </div>
+  </div>
+
+  <div class=&quot;statsWrap&quot; id=&quot;statsWrap&quot;>
+    <button class=&quot;statsToggle&quot; id=&quot;statsBtn&quot; aria-expanded=&quot;false&quot;>İŞ ÖZET DURUMU İÇİN TIKLAYIN</button>
+    <div class=&quot;stats row row-cols-2 row-cols-md-3 row-cols-xl-6 g-2&quot; id=&quot;stats&quot;></div>
+  </div>
+  <div id=&quot;list&quot;></div>
+
+  <footer>
+    Veriler bu tarayıcıda saklanır. Farklı bir cihazda veya tarayıcıda kullanmak için &quot;Yedek indir&quot; ile dosyayı alıp &quot;Yedek yükle&quot; ile içe aktarabilirsiniz.
+    Tarayıcı verileri temizlenirse kayıtlar silinir, bu yüzden düzenli yedek almanız önerilir.
+  </footer>
+</main>
+
+<dialog id=&quot;dlg&quot;>
+  <form id=&quot;form&quot;>
+    <h3 id=&quot;dlgTitle&quot; style=&quot;margin-top:0&quot;>Yeni iş</h3>
+    <label>İş adı
+      <input type=&quot;text&quot; id=&quot;fName&quot; required maxlength=&quot;120&quot;>
+    </label>
+    <label>Periyot
+      <select id=&quot;fFreq&quot;>
+        <option value=&quot;daily&quot;>Günlük</option>
+        <option value=&quot;weekly&quot;>Haftalık</option>
+        <option value=&quot;monthly&quot;>Aylık</option>
+      </select>
+    </label>
+    <div id=&quot;dueDaily&quot;>
+      <label>Son saat
+        <input type=&quot;time&quot; id=&quot;fDueTime&quot;>
+      </label>
+    </div>
+    <div id=&quot;dueWeekly&quot; style=&quot;display:none&quot;>
+      <label>Son gün
+        <select id=&quot;fDueWd&quot;>
+          <option value=&quot;1&quot;>Pazartesi</option>
+          <option value=&quot;2&quot;>Salı</option>
+          <option value=&quot;3&quot;>Çarşamba</option>
+          <option value=&quot;4&quot;>Perşembe</option>
+          <option value=&quot;5&quot;>Cuma</option>
+          <option value=&quot;6&quot;>Cumartesi</option>
+          <option value=&quot;7&quot;>Pazar</option>
+        </select>
+      </label>
+    </div>
+    <div id=&quot;dueMonthly&quot; style=&quot;display:none&quot;>
+      <label>Son gün (ayın kaçıncı günü; 31 = ayın son günü)
+        <input type=&quot;number&quot; id=&quot;fDueDay&quot; min=&quot;1&quot; max=&quot;31&quot;>
+      </label>
+    </div>
+    <label>Aciliyet (gecikince gösterilir)
+      <select id=&quot;fPrio&quot;>
+        <option value=&quot;yuksek&quot;>Yüksek</option>
+        <option value=&quot;orta&quot;>Orta</option>
+        <option value=&quot;dusuk&quot;>Düşük</option>
+      </select>
+    </label>
+    <label>Not (isteğe bağlı)
+      <input type=&quot;text&quot; id=&quot;fNote&quot; maxlength=&quot;200&quot;>
+    </label>
+    <div style=&quot;display:flex;gap:8px;justify-content:flex-end;margin-top:14px&quot;>
+      <button type=&quot;button&quot; class=&quot;ghost&quot; id=&quot;cancelBtn&quot;>İptal</button>
+      <button class=&quot;primary&quot;>Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const KEY = 'is-akisi-takip-v1';
+const FREQ = {daily:'Günlük', weekly:'Haftalık', monthly:'Aylık'};
+const LABEL = {done:'Yapıldı', donelate:'Geç yapıldı', prog:'İşlemde', todo:'Yapılmadı', late:'Gecikmede'};
+const PRIO = {yuksek:'Yüksek', orta:'Orta', dusuk:'Düşük'};
+const PRIO_RANK = {yuksek:0, orta:1, dusuk:2};
+const ST_RANK = {late:0, prog:1, todo:2, donelate:3, done:4};
+const WEEKDAYS = {1:'Pazartesi', 2:'Salı', 3:'Çarşamba', 4:'Perşembe', 5:'Cuma', 6:'Cumartesi', 7:'Pazar'};
+const DEFAULT_DUE = {daily:'18:00', weekly:'5', monthly:'28'};
+let currentTab = 'daily';
+
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const esc = s => String(s).replace(/[&amp;<>&quot;']/g, c => ({'&amp;':'&amp;amp;','<':'&amp;lt;','>':'&amp;gt;','&quot;':'&amp;quot;',&quot;'&quot;:'&amp;#39;'}[c]));
+
+// ISO hafta numarası, örn. 2026-W01
+function isoWeek(d){
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  const w = Math.ceil(((t - y0) / 86400000 + 1) / 7);
+  return `${t.getUTCFullYear()}-W${pad(w)}`;
+}
+
+// Her periyot için ayrı kayıt: gün, hafta veya ay
+function periodKey(freq, d = new Date()){
+  if(freq === 'daily') return ymd(d);
+  if(freq === 'weekly') return isoWeek(d);
+  return ymd(d).slice(0,7);
+}
+
+function periodLabel(freq){
+  const now = new Date();
+  if(freq === 'daily'){
+    return 'Bugün: ' + now.toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric', weekday:'long'});
+  }
+  if(freq === 'weekly'){
+    const mon = new Date(now);
+    mon.setDate(now.getDate() - (now.getDay() || 7) + 1);
+    const sun = new Date(mon);
+    sun.setDate(mon.getDate() + 6);
+    const f = x => x.toLocaleDateString('tr-TR', {day:'numeric', month:'short'});
+    return `Bu hafta (${isoWeek(now)}): ${f(mon)} – ${f(sun)}`;
+  }
+  return 'Bu ay: ' + now.toLocaleDateString('tr-TR', {month:'long', year:'numeric'});
+}
+
+// ---- Son tarih (deadline) ----
+function dueOf(t){ return t.due || DEFAULT_DUE[t.freq]; }
+
+// Mevcut periyot için son tarih/saat
+function deadlineOf(t, now = new Date()){
+  const due = dueOf(t);
+  if(t.freq === 'daily'){
+    const [h, m] = due.split(':').map(Number);
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0, 0);
+  }
+  if(t.freq === 'weekly'){
+    const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() || 7) - 1));
+    return new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + Number(due) - 1, 23, 59, 59);
+  }
+  const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  return new Date(now.getFullYear(), now.getMonth(), Math.min(Number(due), lastDay), 23, 59, 59);
+}
+
+function dueText(t){
+  const d = dueOf(t);
+  if(t.freq === 'daily') return `Son saat ${d}`;
+  if(t.freq === 'weekly') return `Son gün: ${WEEKDAYS[d]}`;
+  return Number(d) >= 31 ? 'Son gün: ayın son günü' : `Son gün: ayın ${d}. günü`;
+}
+
+function durationText(ms){
+  const min = Math.floor(ms / 60000);
+  if(min < 60) return `${min} dk`;
+  const h = Math.floor(min / 60), m = min % 60;
+  return m ? `${h} sa ${m} dk` : `${h} sa`;
+}
+
+function lateText(ms){
+  const min = Math.floor(ms / 60000);
+  if(min < 60) return `${Math.max(1, min)} dakika`;
+  const h = Math.floor(min / 60);
+  if(h < 24) return `${h} saat`;
+  return `${Math.floor(h / 24)} gün`;
+}
+
+// ---- Kayıt zamanları ----
+// Tarih ve saat boşsa: başlangıç 00:00, bitiş 23:59 varsayılır
+function startAt(r){ return r.start ? new Date(`${r.start}T${r.startTime || '00:00'}`) : null; }
+function endAt(r){ return r.end ? new Date(`${r.end}T${r.endTime || '23:59'}`) : null; }
+// Takvim alanı (datetime-local) değeri: &quot;YYYY-MM-DDTHH:MM&quot;
+const dtVal = (d, t, def = '00:00') => d ? `${d}T${t || def}` : '';
+
+// ---- Veri ----
+function defaultState(){
+  return {
+    tasks: [
+      {id:'ex1', name:'Kişisel İş Takip Akışı', freq:'daily', due:'18:00', prio:'orta', note:'Örnek iş, düzenleyip silebilirsiniz'},
+      {id:'ex2', name:'Haftalık stok kontrolü', freq:'weekly', due:'5', prio:'yuksek', note:'Örnek iş'},
+      {id:'ex3', name:'Aylık fatura kontrolü', freq:'monthly', due:'28', prio:'yuksek', note:'Örnek iş'}
+    ],
+    records: {}
+  };
+}
+
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if(s &amp;&amp; Array.isArray(s.tasks)){
+      // Daha önce kaydedilmiş eski örnek adı güncelle
+      for(const t of s.tasks) if(t.id === 'ex1' &amp;&amp; t.name === 'Günlük raporları kontrol et') t.name = 'Kişisel İş Takip Akışı';
+      return {tasks: s.tasks, records: s.records || {}};
+    }
+  }catch(e){}
+  return defaultState();
+}
+
+let state = load();
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch(e){ alert('Kayıt tarayıcıya yazılamadı. Gizli sekme kullanıyor olabilirsiniz.'); }
+}
+
+const recKey = (id, freq) => `${id}|${periodKey(freq)}`;
+const getRec = task => state.records[recKey(task.id, task.freq)] || {};
+
+// Başlangıç ve bitiş tarihi girildiyse tamamlandı.
+// Bitiş, son tarihten sonraysa &quot;donelate&quot;. Girilmedi ve son tarih geçtiyse &quot;late&quot;.
+// Kısmi giriş &quot;prog&quot;, hiçbiri yoksa &quot;todo&quot;.
+function statusOf(t, r, now = new Date()){
+  const dl = deadlineOf(t, now);
+  if(r.start &amp;&amp; r.end) return endAt(r) > dl ? 'donelate' : 'done';
+  if(now > dl) return 'late';
+  if(r.start || r.end) return 'prog';
+  return 'todo';
+}
+
+function updateRec(task, patch){
+  const k = recKey(task.id, task.freq);
+  const r = {...getRec(task), ...patch};
+  if(!r.start &amp;&amp; !r.end) delete state.records[k];
+  else state.records[k] = r;
+  save();
+}
+
+function onFieldChange(task, field, val){
+  const r = {...getRec(task), [field]: val};
+  if(r.start &amp;&amp; r.end &amp;&amp; endAt(r) < startAt(r)){
+    alert('Bitiş tarih/saati, başlangıçtan önce olamaz.');
+    render();
+    return;
+  }
+  updateRec(task, {[field]: val});
+  render();
+}
+
+// Takvimden gelen tarih-saat değerini başlangıç/bitiş alanlarına ayırır
+function onDTChange(task, which, val){
+  const [d = '', tm = ''] = val ? val.split('T') : [];
+  const patch = which === 'start' ? {start: d, startTime: tm} : {end: d, endTime: tm};
+  const r = {...getRec(task), ...patch};
+  if(r.start &amp;&amp; r.end &amp;&amp; endAt(r) < startAt(r)){
+    alert('Bitiş tarih/saati, başlangıçtan önce olamaz.');
+    render();
+    return;
+  }
+  updateRec(task, patch);
+  render();
+}
+
+// &quot;Bugün yapıldı&quot;: bitişi şu anki tarih-saat yapar, başlangıç boşsa onu da şimdi yapar
+function complete(task){
+  const now = new Date();
+  const r = getRec(task);
+  const patch = {end: ymd(now), endTime: hm(now)};
+  if(!r.start){ patch.start = ymd(now); patch.startTime = hm(now); }
+  updateRec(task, patch);
+  render();
+}
+
+// ---- Görünüm ----
+function render(){
+  const now = new Date();
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === currentTab));
+  document.getElementById('period').textContent = periodLabel(currentTab);
+
+  const items = state.tasks
+    .filter(t => t.freq === currentTab)
+    .map(t => {
+      const r = getRec(t);
+      const st = statusOf(t, r, now);
+      return {t, r, st, prio: t.prio || 'orta'};
+    })
+    .sort((a, b) => (ST_RANK[a.st] - ST_RANK[b.st]) || (PRIO_RANK[a.prio] - PRIO_RANK[b.prio]));
+
+  const counts = {done:0, donelate:0, prog:0, todo:0, late:0};
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+
+  if(!items.length){
+    list.innerHTML = '<div class=&quot;empty&quot;>Bu periyotta iş yok. &quot;+ Yeni iş&quot; ile ekleyebilirsiniz.</div>';
+  }
+
+  for(const {t, r, st, prio} of items){
+    counts[st]++;
+    const dl = deadlineOf(t, now);
+    const late = st === 'late';
+
+    let extra = '';
+    if(late){
+      extra = `<div class=&quot;late-text&quot;>Son tarih ${lateText(now - dl)} önce geçti</div>`;
+    } else if(st === 'donelate'){
+      extra = `<div class=&quot;warn-text&quot;>Son tarihten ${lateText(endAt(r) - dl)} sonra tamamlandı</div>`;
+    }
+
+    let dur = '';
+    if(r.start &amp;&amp; r.end &amp;&amp; endAt(r) >= startAt(r)){
+      dur = ` · Süre: ${durationText(endAt(r) - startAt(r))}`;
+    }
+
+    const card = document.createElement('div');
+    card.className = 'card' + (late ? ' late' : '');
+    card.innerHTML = `
+      <div>
+        <div class=&quot;name&quot;>${esc(t.name)}</div>
+        <div class=&quot;meta&quot;>${FREQ[t.freq]} · ${dueText(t)}${dur}${t.note ? ' · ' + esc(t.note) : ''}</div>
+        ${extra}
+        <div class=&quot;dates&quot;>
+          <div class=&quot;fld&quot;>Listeye giriş (tarih ve saat)
+            <input type=&quot;datetime-local&quot; data-field=&quot;startDT&quot; data-id=&quot;${t.id}&quot; value=&quot;${dtVal(r.start, r.startTime)}&quot;>
+          </div>
+          <div class=&quot;fld&quot;>Bitiş (tarih ve saat)
+            <input type=&quot;datetime-local&quot; data-field=&quot;endDT&quot; data-id=&quot;${t.id}&quot; value=&quot;${dtVal(r.end, r.endTime, '23:59')}&quot; ${r.start ? `min=&quot;${dtVal(r.start, r.startTime)}&quot;` : ''}>
+          </div>
+        </div>
+      </div>
+      <div class=&quot;actions&quot;>
+        <span class=&quot;badge b-${st}&quot;>${LABEL[st]}</span>
+        ${late ? `<span class=&quot;badge p-${prio}&quot;>Aciliyet: ${PRIO[prio]}</span>` : ''}
+        <button class=&quot;ghost&quot; data-act=&quot;complete&quot; data-id=&quot;${t.id}&quot;>Şimdi yapıldı</button>
+        <button class=&quot;ghost&quot; data-act=&quot;reset&quot; data-id=&quot;${t.id}&quot;>Sıfırla</button>
+        <button class=&quot;ghost&quot; data-act=&quot;edit&quot; data-id=&quot;${t.id}&quot;>Düzenle</button>
+        <button class=&quot;ghost danger&quot; data-act=&quot;delete&quot; data-id=&quot;${t.id}&quot;>Sil</button>
+      </div>`;
+    list.appendChild(card);
+  }
+
+  document.getElementById('stats').innerHTML = `
+    <div class=&quot;col&quot;><div class=&quot;stat&quot;><b>${items.length}</b><span>Toplam</span></div></div>
+    <div class=&quot;col&quot;><div class=&quot;stat late&quot;><b>${counts.late}</b><span>Gecikmede</span></div></div>
+    <div class=&quot;col&quot;><div class=&quot;stat&quot;><b>${counts.done}</b><span>Yapıldı</span></div></div>
+    <div class=&quot;col&quot;><div class=&quot;stat&quot;><b>${counts.donelate}</b><span>Geç yapıldı</span></div></div>
+    <div class=&quot;col&quot;><div class=&quot;stat&quot;><b>${counts.prog}</b><span>İşlemde</span></div></div>
+    <div class=&quot;col&quot;><div class=&quot;stat&quot;><b>${counts.todo}</b><span>Yapılmadı</span></div></div>`;
+}
+
+// Tarih/saat değişikliği ve buton olayları
+const list = document.getElementById('list');
+list.addEventListener('change', e => {
+  const f = e.target.dataset.field;
+  if(!f) return;
+  const t = state.tasks.find(x => x.id === e.target.dataset.id);
+  if(!t) return;
+  if(f === 'startDT') onDTChange(t, 'start', e.target.value);
+  if(f === 'endDT') onDTChange(t, 'end', e.target.value);
+});
+list.addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]');
+  if(!b) return;
+  const t = state.tasks.find(x => x.id === b.dataset.id);
+  if(!t) return;
+  if(b.dataset.act === 'complete') complete(t);
+  if(b.dataset.act === 'reset'){
+    delete state.records[recKey(t.id, t.freq)];
+    save(); render();
+  }
+  if(b.dataset.act === 'edit') openDialog(t);
+  if(b.dataset.act === 'delete'){
+    if(confirm(`&quot;${t.name}&quot; silinsin mi? Bu işin tüm kayıtları da silinir.`)){
+      state.tasks = state.tasks.filter(x => x.id !== t.id);
+      for(const k of Object.keys(state.records)) if(k.startsWith(t.id + '|')) delete state.records[k];
+      save(); render();
+    }
+  }
+});
+
+// Sekmeler
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+  currentTab = b.dataset.tab;
+  render();
+}));
+
+// Yeni / düzenle penceresi
+const dlg = document.getElementById('dlg');
+const form = document.getElementById('form');
+const fName = document.getElementById('fName');
+const fFreq = document.getElementById('fFreq');
+const fNote = document.getElementById('fNote');
+const fPrio = document.getElementById('fPrio');
+const fDueTime = document.getElementById('fDueTime');
+const fDueWd = document.getElementById('fDueWd');
+const fDueDay = document.getElementById('fDueDay');
+
+function showDueFields(){
+  const f = fFreq.value;
+  document.getElementById('dueDaily').style.display = f === 'daily' ? '' : 'none';
+  document.getElementById('dueWeekly').style.display = f === 'weekly' ? '' : 'none';
+  document.getElementById('dueMonthly').style.display = f === 'monthly' ? '' : 'none';
+}
+fFreq.addEventListener('change', showDueFields);
+
+function openDialog(t){
+  const cur = t || {freq: currentTab, prio: 'orta'};
+  form.dataset.id = t ? t.id : '';
+  document.getElementById('dlgTitle').textContent = t ? 'İşi düzenle' : 'Yeni iş';
+  fName.value = t ? t.name : '';
+  fFreq.value = cur.freq;
+  fNote.value = t ? (t.note || '') : '';
+  fPrio.value = cur.prio || 'orta';
+  fDueTime.value = cur.freq === 'daily' ? dueOf(cur) : DEFAULT_DUE.daily;
+  fDueWd.value = cur.freq === 'weekly' ? dueOf(cur) : DEFAULT_DUE.weekly;
+  fDueDay.value = cur.freq === 'monthly' ? dueOf(cur) : DEFAULT_DUE.monthly;
+  showDueFields();
+  dlg.showModal();
+  fName.focus();
+}
+
+document.getElementById('addBtn').onclick = () => openDialog(null);
+document.getElementById('cancelBtn').onclick = () => dlg.close();
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = fName.value.trim();
+  if(!name) return;
+  const freq = fFreq.value;
+  let due;
+  if(freq === 'daily') due = fDueTime.value || DEFAULT_DUE.daily;
+  else if(freq === 'weekly') due = fDueWd.value;
+  else due = String(Math.min(31, Math.max(1, Number(fDueDay.value) || 28)));
+  const data = {name, freq, due, prio: fPrio.value, note: fNote.value.trim()};
+  const id = form.dataset.id;
+  if(id){
+    const t = state.tasks.find(x => x.id === id);
+    if(t) Object.assign(t, data);
+  } else {
+    state.tasks.push({id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), ...data});
+  }
+  save();
+  dlg.close();
+  currentTab = freq;
+  render();
+});
+
+// Yedekleme
+document.getElementById('exportBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `is-akisi-yedek-${ymd(new Date())}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+document.getElementById('importBtn').onclick = () => document.getElementById('importFile').click();
+document.getElementById('importFile').onchange = async e => {
+  const f = e.target.files[0];
+  if(!f) return;
+  try{
+    const s = JSON.parse(await f.text());
+    if(!Array.isArray(s.tasks)) throw new Error('bad');
+    state = {tasks: s.tasks, records: s.records || {}};
+    save(); render();
+    alert('Yedek yüklendi.');
+  }catch(err){
+    alert('Dosya okunamadı. Geçerli bir yedek dosyası seçin.');
+  }
+  e.target.value = '';
+};
+
+// Gecikme durumu zamanla değiştiği için ekranı sık yenile; sekme geri gelince de yenile
+// Sayfa hakkında paneli: fareyle üzerine gelince açılır, çekilince kapanır; dokunmatikte tıklamayla açılıp kapanır
+const infobar = document.getElementById('infobar');
+const infoBtn = document.getElementById('infoBtn');
+const infoPanel = document.getElementById('infoPanel');
+let lastPtr = 'mouse';
+// Açıkken ok yukarı, kapalıyken aşağı bakar
+const setOpen = v => {
+  infobar.classList.toggle('open', v);
+  infoBtn.setAttribute('aria-expanded', v);
+  infoBtn.textContent = v ? '▴' : '▾';
+};
+infoBtn.addEventListener('pointerdown', e => { lastPtr = e.pointerType; });
+// Fare: ok üzerine gelince açılır; ok ya da panel dışına çıkınca kapanır
+infoBtn.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') setOpen(true); });
+infoBtn.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse' &amp;&amp; !infoPanel.contains(e.relatedTarget)) setOpen(false); });
+infoPanel.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse' &amp;&amp; e.relatedTarget !== infoBtn) setOpen(false); });
+// Dokunmatik: tıklamayla açılıp kapanır
+infoBtn.addEventListener('click', () => {
+  if(lastPtr === 'touch') setOpen(!infobar.classList.contains('open'));
+  else setOpen(true);
+});
+document.addEventListener('click', e => {
+  if(!infobar.contains(e.target)) setOpen(false);
+});
+
+// İş özet durumu: fare ile üzerine gelince açılır, çekilince kapanır; dokunmatikte tıklamayla açılıp kapanır
+const statsWrap = document.getElementById('statsWrap');
+const statsBtn = document.getElementById('statsBtn');
+const statsBox = document.getElementById('stats');
+let statsPtr = 'mouse';
+const setStats = v => { statsWrap.classList.toggle('open', v); statsBtn.setAttribute('aria-expanded', v); };
+statsBtn.addEventListener('pointerdown', e => { statsPtr = e.pointerType; });
+statsBtn.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') setStats(true); });
+statsBtn.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse' &amp;&amp; !statsBox.contains(e.relatedTarget)) setStats(false); });
+statsBox.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse' &amp;&amp; e.relatedTarget !== statsBtn) setStats(false); });
+statsBtn.addEventListener('click', () => {
+  if(statsPtr === 'touch') setStats(!statsWrap.classList.contains('open'));
+  else setStats(true);
+});
+document.addEventListener('click', e => {
+  if(!statsWrap.contains(e.target)) setStats(false);
+});
+
+setInterval(render, 60000);
+window.addEventListener('focus', render);
+document.addEventListener('visibilitychange', () => { if(!document.hidden) render(); });
+
+// Ana sayfaya dön (üst sayfanın adresini boşaltır, ana sayfa görünür)
+document.getElementById(&quot;homeBtn&quot;).addEventListener(&quot;click&quot;, () => {
+  try { window.top.location.hash = &quot;&quot;; } catch (e) { window.top.location.href = &quot;./&quot;; }
+});
+render();
+</script>
+</body>
+</html>
+" title="İş Akışı Takip" class="w-100 border-0 d-block"></iframe>
+  </section>
+
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Adres #is-akisi-takip ise takip sayfasını göster, değilse ana sayfayı göster
+    const siteView = document.getElementById('siteView');
+    const trackerView = document.getElementById('trackerView');
+    const trackerFrame = document.getElementById('trackerFrame');
+    function route() {
+      const onTracker = location.hash === '#is-akisi-takip';
+      siteView.classList.toggle('d-none', onTracker);
+      document.getElementById('siteNav').classList.toggle('d-none', onTracker);
+      trackerView.classList.toggle('d-none', !onTracker);
+      // Takip uygulaması ilk kez açıldığında yüklenir
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', route);
+    route();
+  </script>
 </body>
 </html>
