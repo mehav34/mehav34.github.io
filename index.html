@@ -46,24 +46,72 @@
       top: 0;
       z-index: 1020;
     }
+    /* Modern menü: yazı bağlantıları, hover ile kayan renkli çizgi */
     .site-nav .nav-link {
-      color: #2d2d2d;
-      font-weight: bold;
-      background: #f1f2f6;
-      border-radius: 999px;
-      padding: 0.45rem 1.1rem;
-      margin: 0.25rem;
-      transition: transform 0.2s, background 0.2s;
+      position: relative;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.2px;
+      background: transparent;
+      border-radius: 10px;
+      padding: 0.5rem 0.9rem;
+      margin: 0 0.15rem;
+      transition: color 0.25s;
+      isolation: isolate;
     }
-    .site-nav .nav-link:hover {
-      transform: translateY(-2px);
-      background: #ffeaa7;
+    /* Arka plan alttaki renkli çizgiden yukarı doğru yükselir; konum sabit kalır */
+    .site-nav .nav-link::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0;
+      border-radius: 10px 10px 0 0;
+      background: rgba(15, 23, 42, 0.08);
+      transition: height 0.35s ease;
+      z-index: -1;
     }
+    .site-nav .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0.9rem;
+      right: 0.9rem;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.3s ease;
+    }
+    .site-nav .nav-link:hover,
+    .site-nav .nav-link:focus-visible {
+      color: #0f172a;
+    }
+    .site-nav .nav-link:hover::before,
+    .site-nav .nav-link:focus-visible::before { height: 100%; }
+    .site-nav .nav-link:hover::after,
+    .site-nav .nav-link:focus-visible::after { transform: scaleX(1); }
+    /* Öne çıkan İş Akışı Takip düğmesi */
+    /* İş Akışı Takip: normalde sade, üzerine gelince koyu renk alttan yükselir; alt köşeler keskin */
     .site-nav .nav-link.tracker-nav {
-      background: linear-gradient(135deg, #1e293b, #1e3a8a);
-      color: #fff;
+      background: transparent;
+      color: #334155;
+      border: 2px solid #1e3a8a;
+      border-radius: 10px 10px 0 0;
     }
-    .site-nav .nav-link.tracker-nav:hover { background: linear-gradient(135deg, #1e293b, #1e3a8a); opacity: 0.9; }
+    .site-nav .nav-link.tracker-nav::before {
+      background: #1e3a8a;
+      border-radius: 10px 10px 0 0;
+    }
+    .site-nav .nav-link.tracker-nav:hover,
+    .site-nav .nav-link.tracker-nav:focus-visible {
+      background: transparent;
+      color: #fff;
+      border-color: #1e3a8a;
+    }
 
     /* Bölüm başlıkları */
     .section-title {
@@ -150,6 +198,11 @@
       box-shadow: 0 10px 22px rgba(0,0,0,0.3);
     }
 
+    /* Geniş ekranda menü, site adıyla aynı satırda sağa yaslanır */
+    @media (min-width: 768px) {
+      .site-nav .navbar-collapse { justify-content: flex-end !important; }
+      .site-nav .navbar-nav { justify-content: flex-end !important; }
+    }
     /* İş Akışı Takip sayfası (aynı sayfa içinde açılır) */
     #trackerFrame { height: calc(100vh - 110px); min-height: 480px; }
 
