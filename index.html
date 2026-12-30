@@ -323,10 +323,10 @@ header .period{color:#e2e8f0;font-size:15px;font-weight:600;margin:6px 0 0}
 .infobar .infoPanel p{margin:0}
 .infobar .hl{color:#fecaca;font-style:italic;font-weight:700}
 .statsWrap{display:flex;flex-direction:column;width:100%;margin-bottom:12px}
-.stats{display:none;margin:0}
+.stats{display:flex;order:1;margin:0;max-height:0;opacity:0;padding-top:0;overflow:hidden;visibility:hidden;transition:max-height .9s ease,opacity .9s ease,padding-top .9s ease,visibility .9s}
 /* Açılınca özet kutuları butonun üstüne gelir, buton alta iner (bilgilendirme ile aynı davranış) */
-.statsWrap.open .stats{display:flex;order:1;padding-top:10px}
-.statsWrap.open #statsBtn{order:2}
+.statsWrap.open .stats{max-height:400px;opacity:1;padding-top:10px;visibility:visible;transition:max-height .35s ease,opacity .35s ease,padding-top .35s ease,visibility .35s}
+#statsBtn{order:2}
 .statsToggle{width:100%;background:#1e293b;color:#fff;border:none;border-radius:0 0 12px 12px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:700;letter-spacing:.3px;text-align:center}
 .stat{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 14px;min-width:110px;flex:1}
 .stat b{display:block;font-size:22px}
@@ -865,21 +865,15 @@ document.addEventListener('click', e => {
   if(!infobar.contains(e.target)) setOpen(false);
 });
 
-// İş özet durumu: fare ile üzerine gelince açılır, çekilince kapanır; dokunmatikte tıklamayla açılıp kapanır
-const statsWrap = document.getElementById('statsWrap');
-const statsBtn = document.getElementById('statsBtn');
-const statsBox = document.getElementById('stats');
-let statsPtr = 'mouse';
-const setStats = v => { statsWrap.classList.toggle('open', v); statsBtn.setAttribute('aria-expanded', v); };
-statsBtn.addEventListener('pointerdown', e => { statsPtr = e.pointerType; });
-statsBtn.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') setStats(true); });
-statsBtn.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse' &amp;&amp; !statsBox.contains(e.relatedTarget)) setStats(false); });
-statsBox.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse' &amp;&amp; e.relatedTarget !== statsBtn) setStats(false); });
-statsBtn.addEventListener('click', () => {
-  if(statsPtr === 'touch') setStats(!statsWrap.classList.contains('open'));
-  else setStats(true);
-});
-document.addEventListener('click', e => {
+// İş özet durumu: yalnızca tıklamayla açılır/kapanır (üzerine gelince açılmaz)
+const statsWrap = document.getElementById(&quot;statsWrap&quot;);
+const statsBtn = document.getElementById(&quot;statsBtn&quot;);
+const statsBox = document.getElementById(&quot;stats&quot;);
+const setStats = v => { statsWrap.classList.toggle(&quot;open&quot;, v); statsBtn.setAttribute(&quot;aria-expanded&quot;, v); };
+statsBtn.addEventListener(&quot;click&quot;, () => setStats(!statsWrap.classList.contains(&quot;open&quot;)));
+// Fare bu alandan çıkınca otomatik kapanır (dokunmatikte geçerli değil)
+statsWrap.addEventListener(&quot;pointerleave&quot;, e => { if(e.pointerType === &quot;mouse&quot;) setStats(false); });
+document.addEventListener(&quot;click&quot;, e => {
   if(!statsWrap.contains(e.target)) setStats(false);
 });
 
