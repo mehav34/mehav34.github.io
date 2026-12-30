@@ -289,7 +289,7 @@
       <form id="gateForm" class="card p-4 shadow-sm">
         <h2 class="h5 mb-3 text-center">İş Akışı Takip</h2>
         <label for="gatePw" class="form-label">Parola</label>
-        <input id="gatePw" type="password" class="form-control mb-2" autocomplete="current-password" required>
+        <input id="gatePw" type="password" class="form-control mb-2" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
         <div id="gateErr" class="text-danger small mb-2" aria-live="polite"></div>
         <button class="btn btn-primary w-100" type="submit">Giriş yap</button>
       </form>
@@ -333,7 +333,7 @@
       const pwInput = document.getElementById("gatePw");
       const err = document.getElementById("gateErr");
       try {
-        const html = await unlock(pwInput.value);
+        const html = await unlock(pwInput.value.trim());
         trackerFrame.srcdoc = html;
         unlocked = true;
         err.textContent = "";
